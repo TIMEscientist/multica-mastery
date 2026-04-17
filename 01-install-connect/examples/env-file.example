@@ -1,0 +1,16 @@
+# ~/.multica/env — Environment file for Multica daemon
+# Used by: systemd EnvironmentFile, or sourced by manual daemon start
+# Permissions: chmod 600 (contains auth tokens)
+
+# PATH must include all agent CLI locations
+# systemd default PATH is /usr/local/bin:/usr/bin:/bin
+# Add ~/.local/bin if hermes or other CLIs are installed there
+PATH=/home/<you>/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+# Claude Code settings
+MULTICA_CLAUDE_PATH=/usr/bin/claude
+MULTICA_CLAUDE_MODEL=claude-opus-4-6
+
+# Daemon polling settings
+MULTICA_DAEMON_POLL_INTERVAL=3s
+MULTICA_DAEMON_HEARTBEAT_INTERVAL=15s
