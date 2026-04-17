@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Auto-remediate: restart multica daemon on health check failure
+# Called by: cron (if watchdog fails)
+set -euo pipefail
+
+MAX_ATTEMPTS=3
+ATTEMPT=0
+
+while [ "$ATTEMPT" -lt "$MAX_ATTEMPTS" ]; do
+  ATTEMPT=$((ATTEMPT+1))
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Remediation attempt $ATTEMPT/$MAX_ATTEMPTS"
+  sudo systemctl restart multica-daemon
+  sleep 5
+  if systemctl is-active --quiet multica-daemon; then
+    echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] OK: daemon restarted on attempt $ATTEMPT"
+    exit 0
+  fi
+done
+
+echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] FAIL: daemon not recovered after $MAX_ATTEMPTS attempts"
+# Add alert logic here:
+# - Send email: echo "Multica daemon down after 3 restart attempts" | mail -s "[multica-down]" admin@example.com
+# - Send Slack: curl -X POST -H 'Content-type: application/json' --data '{"text":"Multica daemon down after 3 restart attempts"}' YOUR_WEBHOOK_URL
+# - Write to log: echo "ALERT: multica down" >> /var/log/multica-remediate.log
+exit 1

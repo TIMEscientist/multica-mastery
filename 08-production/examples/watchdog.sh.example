@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Multica daemon health check
+# Returns: 0=healthy, 1=unhealthy (caller handles remediation)
+set -euo pipefail
+
+FAILURES=0
+
+# 1. Daemon process alive
+if systemctl is-active --quiet multica-daemon 2>/dev/null; then
+  echo "OK: daemon process alive"
+else
+  echo "WARN: daemon process NOT running"
+  FAILURES=$((FAILURES+1))
+fi
+
+# 2. Daemon connected to cloud
+status_output=$(multica daemon status 2>&1) || true
+if echo "$status_output" | grep -qi "running\|online"; then
+  echo "OK: daemon connected to cloud"
+else
+  echo "WARN: daemon not connected"
+  FAILURES=$((FAILURES+1))
+fi
+
+# 3. Agent count (adjust expected count to your setup)
+agent_count=$(multica agent list 2>/dev/null | grep -c "Claude\|Hermes" || echo "0")
+if [ "$agent_count" -ge 1 ]; then
+  echo "OK: $agent_count agents registered"
+else
+  echo "WARN: no agents registered"
+  FAILURES=$((FAILURES+1))
+fi
+
+if [ "$FAILURES" -gt 0 ]; then
+  echo "FAIL: $FAILURES check(s) failed"
+  exit 1
+fi
+
+echo "OK: all checks passed"
+exit 0
