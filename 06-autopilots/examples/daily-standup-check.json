@@ -1,0 +1,14 @@
+{
+  "title": "Daily Standup Check",
+  "mode": "create_issue",
+  "agent": "Auto-Coder",
+  "description": "Check the status of all open issues in the workspace. Summarize: how many are todo, in_progress, and done. Flag any issues that have been in_progress for more than 24 hours.",
+  "priority": "medium",
+  "triggers": [
+    {
+      "type": "schedule",
+      "cron": "0 9 * * *",
+      "description": "Every day at 9:00 AM"
+    }
+  ]
+}
