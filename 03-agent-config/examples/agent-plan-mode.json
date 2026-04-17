@@ -1,0 +1,8 @@
+{
+  "name": "Planner",
+  "runtime_id": "<YOUR_CLAUDE_RUNTIME_ID>",
+  "custom_args": ["--model", "claude-opus-4-6", "--permission-mode", "plan"],
+  "instructions": "You plan software changes. Always analyze the codebase before proposing changes.",
+  "max_concurrent_tasks": 1,
+  "visibility": "private"
+}

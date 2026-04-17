@@ -1,0 +1,8 @@
+{
+  "name": "Auto-Coder",
+  "runtime_id": "<YOUR_CLAUDE_RUNTIME_ID>",
+  "custom_args": ["--model", "claude-sonnet-4-6", "--permission-mode", "bypassPermissions"],
+  "instructions": "You are an autonomous coding agent. Write clean, tested code. Always commit your changes.",
+  "max_concurrent_tasks": 3,
+  "visibility": "workspace"
+}

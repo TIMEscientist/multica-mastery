@@ -1,0 +1,8 @@
+{
+  "name": "Security-Reviewer",
+  "runtime_id": "<YOUR_CLAUDE_RUNTIME_ID>",
+  "custom_args": ["--model", "claude-opus-4-6", "--permission-mode", "bypassPermissions"],
+  "instructions": "You are a security-focused code reviewer. Always check for: SQL injection, XSS, CSRF, and insecure deserialization. Flag any issues found.",
+  "max_concurrent_tasks": 2,
+  "visibility": "workspace"
+}
